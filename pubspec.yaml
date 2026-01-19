@@ -1,6 +1,6 @@
 name: shopping_app
 description: "A new Flutter project."
-publish_to: 'none'
+publish_to: "none"
 version: 0.1.0
 
 environment:
@@ -11,6 +11,7 @@ dependencies:
   flutter:
     sdk: flutter
   provider: ^6.1.5+1
+  video_player: ^2.10.1
 
 dev_dependencies:
   flutter_test:
@@ -21,12 +22,13 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/pns_app/pnscopy.png 
+    - assets/pns_app/pnscopy.png
     - assets/images/
+    - assets/videos/
 
 flutter_launcher_icons:
   android: true
   ios: true
   image_path: "assets/pns_app/pnscopy.png"
   adaptive_icon_background: "#000000"
-  adaptive_icon_foreground: "assets/pns_app/pnscopy.png" 
+  adaptive_icon_foreground: "assets/pns_app/pnscopy.png"
