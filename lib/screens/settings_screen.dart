@@ -6,13 +6,15 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //final cart = Provider.of<CartProvider>(context);
+    
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
+
       appBar: AppBar(
         automaticallyImplyLeading: true,
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
-        title: Text('Account Settings'),
+        title: Text('Profile Settings'),
         actions: [
           IconButton(
             onPressed: () {
@@ -25,7 +27,23 @@ class SettingsScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Center(child: Text('Notifications Page')),
+      
+      body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Center(
+            child: Column(
+              children: [
+                // LOGO
+                Image.asset(
+                  'assets/images/pns.png',
+                  width: 200,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

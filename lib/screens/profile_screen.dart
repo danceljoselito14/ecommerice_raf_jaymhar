@@ -13,11 +13,14 @@ class ProfileScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cart = Provider.of<CartProvider>(context);
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
+
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
-        title: Text('Profile'),
+        title: Text('My Account'),
+        
         actions: [
           IconButton(
             onPressed: () {
@@ -26,7 +29,7 @@ class ProfileScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => SettingsScreen()),
               );
             },
-            icon: Icon(Icons.settings_outlined),
+            icon: Icon(Icons.settings),
           ),
           Stack(
             children: [
@@ -37,7 +40,7 @@ class ProfileScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => CartScreen()),
                   );
                 },
-                icon: Icon(Icons.shopping_cart_outlined),
+                icon: Icon(Icons.shopping_bag),
               ),
 
               if (cart.itemCount > 0)
@@ -61,36 +64,78 @@ class ProfileScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => MessageScreen()),
               );
             },
-            icon: Icon(Icons.message_outlined),
+            icon: Icon(Icons.message),
           ),
         ],
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Expanded(child: Center(child: Text('Profile Page'))),
+          
+          Expanded(
+            child: Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  
+                  // CIRCULAR PROFILE PICTURE
+                  Container(
+                    padding: const EdgeInsets.all(4),
+                    decoration: const BoxDecoration(
+                      color: Color.fromARGB(255, 232, 41, 28), // Red border
+                      shape: BoxShape.circle,
+                    ),
+                    child: const CircleAvatar(
+                      radius: 65,
+                      backgroundColor: Colors.white,
+                      backgroundImage: AssetImage('assets/images/Me.png'), 
+                    ),
+                  ),
+                  const SizedBox(height: 15),
+
+                  // USERNAME / NAME
+                  const Text(
+                    'Jaymhar Dela Flores',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const Text(
+                    '@urboy_wfy',
+                    style: TextStyle(color: Colors.grey, fontSize: 14),
+                  ),
+                ],
+              ),
+            ),
+          ),
+
           Padding(
             padding: const EdgeInsets.all(20.0),
             child: SizedBox(
               width: double.infinity,
               child: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.deepOrangeAccent,
+                  backgroundColor: const Color.fromARGB(255, 232, 41, 28),
                   foregroundColor: Colors.white,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadiusGeometry.circular(10),
+                    borderRadius: BorderRadiusGeometry.circular(5),
                   ),
                 ),
+                
                 onPressed: () {
                   Navigator.push(
                     context,
                     MaterialPageRoute(builder: (_) => LoginScreen()),
                   );
                 },
+
+                // LOG OUT BUTTON
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.logout),
+                    Icon(Icons.logout_rounded),
                     SizedBox(width: 7),
                     Text('Logout'),
                   ],
@@ -98,7 +143,9 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
           ),
+
           SizedBox(height: 10),
+
         ],
       ),
     );

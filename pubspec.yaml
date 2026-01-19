@@ -7,6 +7,7 @@ environment:
   sdk: ^3.9.2
 
 dependencies:
+  awesome_snackbar_content: ^0.1.8
   flutter:
     sdk: flutter
   flutter_launcher_icons: ^0.14.4
@@ -21,7 +22,8 @@ dev_dependencies:
 flutter:
   uses-material-design: true
   assets:
-    - assets/
+    - assets/images/
+
 
 flutter_launcher_icons:
   android: true
@@ -30,12 +32,3 @@ flutter_launcher_icons:
   adaptive_icon_background: "#FFFFFF"
   adaptive_icon_foreground: "assets/icon/app_icon_ios.png"
 
-# flutter_native_splash:
-#   color: "#FFFFFF"                     # Background color (hex)
-#   image: assets/icon/app_icon.png      # Your splash image or logo
-#   #branding: assets/icon/branding.png   # (Optional) small logo or text below
-#   android: true
-#   ios: true
-#   web: false
-#   android_12:
-#     color: "#FFFFFF"

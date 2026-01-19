@@ -12,6 +12,7 @@ class CartScreen extends StatelessWidget {
     final items = cart.cartItems.values.toList();
 
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
       appBar: AppBar(
         title: Text('Shopping Cart (${cart.itemCount})'),
         actions: [
@@ -22,30 +23,19 @@ class CartScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => MessageScreen()),
               );
             },
-            icon: Icon(Icons.message_outlined),
+            icon: Icon(Icons.message),
           ),
         ],
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
       ),
       body: items.isEmpty
-          ? Center(child: Text('No items in cart'))
+          ? Center(child: Text('Your cart is empty', style: TextStyle(color: Colors.white),))
           : ListView.builder(
               itemCount: items.length,
               itemBuilder: (context, index) {
                 final item = items[index];
                 final product = item.product;
-
-                // return ListTile(
-                //   title: Text(product.name),
-                //   subtitle: Text(
-                //     '₱${product.price.toStringAsFixed(2)} x ${item.quantity}',
-                //   ),
-                //   trailing: IconButton(
-                //     onPressed: () => cart.removeFromCart(product.id),
-                //     icon: Icon(Icons.remove_circle),
-                //   ),
-                // );
 
                 return Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 15),
@@ -54,24 +44,11 @@ class CartScreen extends StatelessWidget {
                       SizedBox(height: 10),
                       Container(
                         decoration: BoxDecoration(
-                          // boxShadow: [
-                          //   BoxShadow(
-                          //     color: Colors.black.withOpacity(
-                          //       0.2,
-                          //     ), // shadow color with opacity
-                          //     spreadRadius: 2, // how wide the shadow spreads
-                          //     blurRadius: 8, // softness of the shadow
-                          //     offset: Offset(
-                          //       2,
-                          //       4,
-                          //     ), // position of the shadow (x, y)
-                          //   ),
-                          // ],
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: ListTile(
-                          leading: Image.asset(product.image, width: 80),
+                          leading: Image.asset(product.image, width: 85),
                           title: Text(product.name),
                           subtitle: Text(
                             '₱${product.price.toStringAsFixed(2)} x ${item.quantity}',
@@ -84,7 +61,7 @@ class CartScreen extends StatelessWidget {
                                   cart.decrementQuantity(product.id);
                                 },
                                 icon: Icon(
-                                  Icons.remove_circle_outline,
+                                  Icons.remove_circle,
                                   size: 20,
                                 ),
                               ),
@@ -101,7 +78,7 @@ class CartScreen extends StatelessWidget {
                                 onPressed: () {
                                   cart.incrementQuantity(product.id);
                                 },
-                                icon: Icon(Icons.add_circle_outline, size: 20),
+                                icon: Icon(Icons.add_circle, size: 20),
                               ),
                             ],
                           ),
@@ -114,49 +91,53 @@ class CartScreen extends StatelessWidget {
             ),
 
       bottomNavigationBar: Container(
-        padding: EdgeInsets.all(16),
-        color: Colors.deepOrangeAccent,
+        padding: const EdgeInsets.all(16),
+        // Ginawa nating White ang background para lumitaw ang RED button
+        color: Colors.white, 
         child: Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
               'Total: ₱${cart.totalPrice.toStringAsFixed(2)}',
-              style: TextStyle(color: Colors.white, fontSize: 18),
+              // Ginawa nating Black ang text para mabasa sa puting background
+              style: const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
             ),
             ElevatedButton(
+              style: ElevatedButton.styleFrom(
+                // ETO NA YUNG RED BUTTON NA GUSTO MO
+                backgroundColor: const Color.fromARGB(255, 232, 41, 28), 
+                foregroundColor: Colors.white, // Puting text para sa 'Checkout'
+                padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 12),
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
               onPressed: cart.cartItems.isEmpty
                   ? null
                   : () {
                       showDialog(
                         context: context,
                         builder: (context) => AlertDialog(
-                          title: Text('Checkout Successfull'),
-                          content: Text('Thank you for your purchase!'),
+                          backgroundColor: const Color.fromARGB(255, 232, 41, 28),
+                          title: const Text('Order Successful!', style: TextStyle(color: Colors.white)),
+                          content: const Text('Thank you, Ka-Basic!', style: TextStyle(color: Colors.white)),
                           actions: [
                             TextButton(
                               onPressed: () {
                                 cart.clearCart();
                                 Navigator.pop(context);
                               },
-                              child: Text('OK'),
+                              child: const Text('OK', style: TextStyle(color: Colors.white)),
                             ),
                           ],
                         ),
                       );
                     },
-              child: Text('Checkout'),
+              child: const Text('Checkout'),
             ),
           ],
         ),
       ),
-
-      // Padding(
-      //   padding: EdgeInsets.all(16.0),
-      //   child: Text(
-      //     'Total: ₱${cart.totalPrice.toStringAsFixed(2)}',
-      //     style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
-      //   ),
-      // ),
     );
   }
 }

@@ -33,43 +33,47 @@ class _BottomNavBarState extends State<BottomNavBar> {
       body: _widgetOptions.elementAt(_selectedIndex),
       bottomNavigationBar: Container(
         decoration: BoxDecoration(
-    color: Colors.white,
+    color: const Color.fromARGB(255, 255, 255, 255),
     border: Border(
-      top: BorderSide(color: Colors.grey.shade300, width: 1),
+      top: BorderSide(color: Colors.white, width: 1),
     ),
     boxShadow: [
       BoxShadow(
         color: Colors.black.withValues(alpha: 0.1),
         blurRadius: 6,
-        offset: Offset(0, -2), // shadow goes upward
+        offset: Offset(0, -2), 
       ),
     ],
+    
   ),
         child: BottomNavigationBar(
+          backgroundColor: Colors.white,
+          elevation: 0,
+
           type: BottomNavigationBarType.fixed,
+          selectedItemColor: const Color.fromARGB(255, 232, 41, 28), 
+          unselectedItemColor: Colors.grey.shade900,
+        
+        currentIndex: _selectedIndex,
+        onTap: _onItemTapped,
           items: [
             BottomNavigationBarItem(
-              icon: Icon(Icons.home_outlined),
+              icon: Icon(Icons.home),
               label: 'Home',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.shopping_bag_outlined),
+              icon: Icon(Icons.shopping_bag),
               label: 'Shop',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.notifications_outlined),
-              label: 'Notifications',
+              icon: Icon(Icons.book),
+              label: 'Story',
             ),
             BottomNavigationBarItem(
-              icon: Icon(Icons.person_outline),
+              icon: Icon(Icons.person),
               label: 'Profile',
             ),
           ],
-          elevation: 5,
-          //showUnselectedLabels: false,
-          selectedItemColor: Colors.deepOrangeAccent,
-          currentIndex: _selectedIndex,
-          onTap: _onItemTapped,
         ),
       ),
     );

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:shopping_app/screens/auth/signup_screen.dart';
 import 'package:shopping_app/screens/bottom_nav_bar.dart';
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
@@ -14,42 +15,47 @@ class _LoginScreenState extends State<LoginScreen> {
   final _passwordController = TextEditingController();
   bool _isLoading = false;
 
-  final String username = 'admin';
-  final String password = 'admin123';
+  final String username = 'jayraf';
+  final String password = '123';
 
   void login() async {
     setState(() {
       _isLoading = true;
     });
 
+    // IF ELSE
     if (username == _usernameController.text &&
         password == _passwordController.text) {
       await Future.delayed(Duration(seconds: 2));
-      Navigator.push(
-        context,
+      Navigator.push( context,
         MaterialPageRoute(builder: (context) => BottomNavBar()),
       );
       setState(() {
         _isLoading = false;
       });
-      // Navigator.pushNamed(context, '/home');
+
+      // NAVIGATOR
     } else {
       await Future.delayed(Duration(seconds: 2));
       setState(() {
         _isLoading = false;
 
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
-            backgroundColor: Colors.red,
-            content: Row(
-              children: [
-                Icon(Icons.warning, color: Colors.white),
-                const SizedBox(width: 20),
-                Text('Invalid username or password'),
-              ],
-            ),
-          ),
-        );
+        const snackBar = SnackBar(
+                  // awesome_snackbar
+                  elevation: 0,
+                  behavior: SnackBarBehavior.floating,
+                  backgroundColor: Colors.transparent,
+                  content: AwesomeSnackbarContent(
+                    title: 'Whoooops!',
+                    message:
+                        'Something went wrong. Please check your email and password.',
+                    contentType: ContentType.failure,
+                  ),
+                );
+
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(snackBar);
       });
     }
   }
@@ -57,7 +63,7 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.grey.shade100,
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
       body: Center(
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -65,28 +71,28 @@ class _LoginScreenState extends State<LoginScreen> {
             child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                //Image.asset('assets/logo.png',),
-                Image.asset('assets/logo.png', width: 170),
-                Text('Welcome back, pleasse sign in..'),
+               
+                // LOGO OF PLAIN & SIMPLE
+                Image.asset('assets/images/pns.png', width: 170),
+                Text('Always wear the Basic!', style: TextStyle(color: Colors.white, fontSize: 15),),
             
                 const SizedBox(height: 30),
-            
+
+                // TEXTFIELDS OF EMAIL AND PASSWORD
                 TextField(
                   controller: _usernameController,
                   decoration: InputDecoration(
-                    labelText: 'Username',
-                    labelStyle: TextStyle(color: Colors.grey.shade700),
-                    hintText: 'Input username',
-                    hintStyle: TextStyle(color: Colors.grey, fontSize: 14),
+                    hintText: 'Email Address',
+                    hintStyle: TextStyle(color: Colors.black, fontSize: 16),
                     fillColor: Colors.white,
                     filled: true,
                     prefixIcon: Icon(Icons.person),
                     enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey.shade300),
-                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide(color: Colors.white),
+                      borderRadius: BorderRadius.circular(15),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey.shade400),
+                      borderSide: BorderSide(color: Colors.red),
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
@@ -98,32 +104,31 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: _passwordController,
                   obscureText: true,
                   decoration: InputDecoration(
-                    labelText: 'Password',
-                    labelStyle: TextStyle(color: Colors.grey.shade700),
-                    hintText: 'Input password',
-                    hintStyle: TextStyle(color: Colors.grey, fontSize: 14),
+                    hintText: 'Password',
+                    hintStyle: TextStyle(color: Colors.black, fontSize: 16),
                     fillColor: Colors.white,
                     filled: true,
                     prefixIcon: Icon(Icons.lock),
                     enabledBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey.shade300),
-                      borderRadius: BorderRadius.circular(20),
+                      borderSide: BorderSide(color: Colors.white),
+                      borderRadius: BorderRadius.circular(15),
                     ),
                     focusedBorder: OutlineInputBorder(
-                      borderSide: BorderSide(color: Colors.grey.shade400),
+                      borderSide: BorderSide(color: Colors.red),
                       borderRadius: BorderRadius.circular(20),
                     ),
                   ),
                 ),
             
                 const SizedBox(height: 20),
-            
+
+                // SIGN IN BUTTON
                 SizedBox(
                   width: double.infinity,
                   child: ElevatedButton(
                     onPressed: login,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: Colors.deepOrangeAccent,
+                      backgroundColor: const Color.fromARGB(255, 232, 41, 28),
                       foregroundColor: Colors.white,
                       padding: EdgeInsets.symmetric(vertical: 15),
                     ),
@@ -139,13 +144,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         : Text('Sign In', style: TextStyle(fontSize: 15)),
                   ),
                 ),
-            
-                // if (_errorMessage.isNotEmpty) ...[
-                //   const SizedBox(height: 10),
-                //   Text(_errorMessage, style: TextStyle(color: Colors.red)),
-                // ],
+          
                 const SizedBox(height: 25),
-            
+
+                // SIGN UP BUTTON
                 GestureDetector(
                   onTap: () {
                     Navigator.push(
@@ -153,11 +155,13 @@ class _LoginScreenState extends State<LoginScreen> {
                       MaterialPageRoute(builder: (_) => SignupScreen()),
                     );
                   },
+
                   child: Text(
                     'Sign Up',
-                    style: TextStyle(color: Colors.blue, fontSize: 16),
+                    style: TextStyle(color: Colors.white, fontSize: 16),
                   ),
                 ),
+                const SizedBox(height: 40),
               ],
             ),
           ),

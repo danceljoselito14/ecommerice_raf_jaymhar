@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shopping_app/models/product.dart';
 import 'package:shopping_app/providers/cart_provider.dart';
 import 'package:shopping_app/screens/cart_screen.dart';
 import 'package:shopping_app/screens/message_screen.dart';
@@ -8,41 +7,18 @@ import 'package:shopping_app/screens/message_screen.dart';
 class HomeScreen extends StatelessWidget {
   HomeScreen({super.key});
 
-  final List<Product> products = [
-    Product(id: '1', name: 'Bag', price: 500, image: 'assets/bag.jpg'),
-    Product(id: '2', name: 'Shoes', price: 1000, image: 'assets/shoes.jpg'),
-    Product(id: '3', name: 'Watch', price: 5000, image: 'assets/watch.jpg'),
-  ];
 
   @override
   Widget build(BuildContext context) {
     final cart = Provider.of<CartProvider>(context);
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
-        title: Padding(
-          padding: const EdgeInsets.only(bottom: 8),
-          child: SizedBox(
-            height: 40,
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search...',
-                contentPadding: EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 12,
-                ),
-                fillColor: Colors.white,
-                filled: true,
-                border: OutlineInputBorder(
-                  borderSide: BorderSide.none,
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-            ),
-          ),
-        ),
+        title: const Text('Home'),
+        
         actions: [
           Stack(
             children: [
@@ -53,8 +29,9 @@ class HomeScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => CartScreen()),
                   );
                 },
-                icon: Icon(Icons.shopping_cart_outlined),
+                icon: Icon(Icons.shopping_bag),
               ),
+
               if (cart.itemCount > 0)
                 Positioned(
                   child: CircleAvatar(
@@ -76,13 +53,37 @@ class HomeScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => MessageScreen()),
               );
             },
-            icon: Icon(Icons.message_outlined),
+            icon: Icon(Icons.message),
           ),
         ],
       ),
       body: Column(
         mainAxisAlignment: MainAxisAlignment.center,
-        children: [Center(child: Text('Home Page'))],
+        children: [
+          Center(
+            child: Column(
+              children: [
+                // LOGO
+                Image.asset(
+                  'assets/images/pns.png',
+                  width: 200,
+                ),
+                
+                const SizedBox(height: 20),
+
+                // MESSAGE TAGLINE
+                const Text(
+                  '',
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.w300,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
       ),
     );
   }

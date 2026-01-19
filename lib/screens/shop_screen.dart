@@ -4,34 +4,48 @@ import 'package:shopping_app/models/product.dart';
 import 'package:shopping_app/providers/cart_provider.dart';
 import 'package:shopping_app/screens/cart_screen.dart';
 import 'package:shopping_app/screens/message_screen.dart';
+import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 
 class ShopScreen extends StatelessWidget {
   ShopScreen({super.key});
 
+  //MY PRODUCT LIST
   final List<Product> products = [
-    Product(id: '1', name: 'Bag', price: 500, image: 'assets/bag.jpg'),
-    Product(id: '2', name: 'Shoes', price: 1000, image: 'assets/shoes.jpg'),
-    Product(id: '3', name: 'Watch', price: 5000, image: 'assets/watch.jpg'),
+    Product(id: '1', name: 'Basic Tot in White', price: 400, image: 'assets/images/tot1.png'),
+    Product(id: '2', name: 'Basic Tot in Black', price: 400, image: 'assets/images/tot2.png'),
+    Product(id: '3', name: 'Basic BLCK Scent', price: 450, image: 'assets/images/perfum1.png'),
+    Product(id: '4', name: 'Basic WHITE Scent', price: 450, image: 'assets/images/perfum2.png'),
+    Product(id: '5', name: 'Basic Daily Short Acid', price: 500, image: 'assets/images/short1.png'),
+    Product(id: '6', name: 'Basic Daily Short Beige', price: 500, image: 'assets/images/short2.png'),
+    Product(id: '7', name: 'Basic Rocket White', price: 1500, image: 'assets/images/hoodie1.png'),
+    Product(id: '8', name: 'Basic Rocket Black', price: 1500, image: 'assets/images/hoodie2.png'),
+    Product(id: '9', name: 'Basic White', price: 500, image: 'assets/images/tshirt1.png'),
+    Product(id: '10', name: 'Basic Blue', price: 500, image: 'assets/images/tshirt2.png'),
   ];
 
   @override
   Widget build(BuildContext context) {
     final cart = Provider.of<CartProvider>(context);
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
+      
+      //APP BAR
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
         title: Padding(
-          padding: const EdgeInsets.only(bottom: 8),
+          padding: const EdgeInsets.only(bottom: 0),
           child: SizedBox(
             height: 40,
+
+            //TEXT FIELD FOR SEARCH
             child: TextField(
               decoration: InputDecoration(
                 hintText: 'Search...',
                 contentPadding: EdgeInsets.symmetric(
-                  vertical: 8,
-                  horizontal: 12,
+                  vertical: 0,
+                  horizontal: 10,
                 ),
                 fillColor: Colors.white,
                 filled: true,
@@ -53,7 +67,7 @@ class ShopScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => CartScreen()),
                   );
                 },
-                icon: Icon(Icons.shopping_cart_outlined),
+                icon: Icon(Icons.shopping_bag),
               ),
 
               if (cart.itemCount > 0)
@@ -77,40 +91,11 @@ class ShopScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => MessageScreen()),
               );
             },
-            icon: Icon(Icons.message_outlined),
+            icon: Icon(Icons.message),
           ),
         ],
       ),
 
-      // body: ListView.builder(
-      //   padding: EdgeInsets.all(10),
-      //   itemCount: products.length,
-      //   itemBuilder: (context, index) {
-      //     final product = products[index];
-      //     return Card(
-      //       child: ListTile(
-      //         leading: Image.asset(product.image, width: 100),
-      //         title: Text(product.name),
-      //         subtitle: Text('₱${product.price.toStringAsFixed(2)}'),
-      //         trailing: ElevatedButton(
-      //           style: ElevatedButton.styleFrom(
-      //             //side: BorderSide(color: Colors.deepPurpleAccent),
-      //             backgroundColor: Colors.deepPurpleAccent,
-      //             foregroundColor: Colors.white,
-      //           ),
-      //           onPressed: () {
-      //             cart.addToCart(product);
-      //             ScaffoldMessenger.of(context).showSnackBar(
-      //               SnackBar(content: Text('${product.name} added to cart')),
-      //             );
-      //           },
-
-      //           child: Text('Add'),
-      //         ),
-      //       ),
-      //     );
-      //   },
-      // ),
       body: GridView.builder(
         padding: EdgeInsets.all(12),
         itemCount: products.length,
@@ -121,7 +106,6 @@ class ShopScreen extends StatelessWidget {
         itemBuilder: (context, index) {
           final product = products[index];
           return Card(
-            //surfaceTintColor: Colors.black45,
             color: Colors.white,
             elevation: 0,
             shape: RoundedRectangleBorder(
@@ -140,17 +124,37 @@ class ShopScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.only(bottom: 10),
                   child: ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color.fromARGB(255, 232, 41, 28), // Match your AppBar Red
+                  foregroundColor: Colors.white, // Text color
+                  elevation: 2,
+                  shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(20), // Rounded corners
+                  ),
+                  ),
                     onPressed: () {
                       cart.addToCart(product);
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(
-                          backgroundColor: Colors.blueGrey,
-                          content: Text('${product.name} added to cart'),
-                          duration: Duration(milliseconds: 700),
-                        ),
-                      );
+
+                      const snackBar = SnackBar(
+                  // awesome_snackbar
+                  elevation: 0,
+                  behavior: SnackBarBehavior.floating,
+                  backgroundColor: Colors.transparent,
+                  content: AwesomeSnackbarContent(
+                    title: 'Checked out!',
+                    message:
+                        "Your order is now in the cart",
+                    contentType: ContentType.success,
+                  ),
+                );
+
+                ScaffoldMessenger.of(context)
+                  ..hideCurrentSnackBar()
+                  ..showSnackBar(snackBar);
+
                     },
-                    child: Text('Add to Cart'),
+                    
+                    child: Text('Add to Cart', style: TextStyle(color: const Color.fromARGB(255, 255, 255, 255)), ),
                   ),
                 ),
               ],

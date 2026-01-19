@@ -11,11 +11,13 @@ class NotificationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final cart = Provider.of<CartProvider>(context);
     return Scaffold(
+      backgroundColor: const Color.fromARGB(255, 35, 32, 32),
+
       appBar: AppBar(
         automaticallyImplyLeading: false,
-        backgroundColor: Colors.deepOrangeAccent,
+        backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
-        title: Text('Notifications'),
+        title: Text('Ka-Basic Stories'),
         actions: [
           Stack(
             children: [
@@ -26,7 +28,7 @@ class NotificationScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => CartScreen()),
                   );
                 },
-                icon: Icon(Icons.shopping_cart_outlined),
+                icon: Icon(Icons.shopping_bag),
               ),
 
               if (cart.itemCount > 0)
@@ -50,11 +52,26 @@ class NotificationScreen extends StatelessWidget {
                 MaterialPageRoute(builder: (_) => MessageScreen()),
               );
             },
-            icon: Icon(Icons.message_outlined),
+            icon: Icon(Icons.message),
           ),
         ],
       ),
-      body: Center(child: Text('Notifications Page')),
+       body: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Center(
+            child: Column(
+              children: [
+                // LOGO
+                Image.asset(
+                  'assets/images/pns.png',
+                  width: 200,
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
