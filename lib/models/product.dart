@@ -5,9 +5,9 @@ class Product {
   final String image;
 
   Product({
-    required this.id,
-    required this.name,
-    required this.price,
-    required this.image,
+    required this.id, 
+    required this.name, 
+    required this.price, 
+    required this.image
   });
 }

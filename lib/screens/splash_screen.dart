@@ -16,7 +16,6 @@ class _SplashScreenState extends State<SplashScreen>
   @override
   void initState() {
     super.initState();
-
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 1000),
@@ -26,14 +25,12 @@ class _SplashScreenState extends State<SplashScreen>
       CurvedAnimation(parent: _controller, curve: Curves.easeOut),
     );
 
-    // Simulate loading for 2 seconds
     Timer(const Duration(seconds: 2), () {
-      _controller.forward(); // Start fade out
-      Future.delayed(const Duration(milliseconds: 1000), () {
-        if (mounted) {
-          Navigator.pushReplacementNamed(context, '/home');
-        }
-      });
+      if (mounted) {
+        _controller.forward().then((_) {
+          Navigator.pushReplacementNamed(context, '/login');
+        });
+      }
     });
   }
 
@@ -43,34 +40,24 @@ class _SplashScreenState extends State<SplashScreen>
     super.dispose();
   }
 
-  @override
-  Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: _opacityAnimation,
-      child: Scaffold(
-        backgroundColor: Colors.white,
-        body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Image.asset(
-                'assets/icon/app_icon.png',
-                width: 150,
-                height: 150,
-              ),
-              const SizedBox(height: 20),
-              const Text(
-                "Loading School Inventory System...",
-                style: TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.w500,
-                  color: Colors.grey,
-                ),
-              ),
-            ],
+@override
+Widget build(BuildContext context) {
+  return FadeTransition(
+    opacity: _opacityAnimation,
+    child: Scaffold(
+      backgroundColor: Colors.black,
+      body: Center(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 50.0), 
+          
+        child: Image.asset(
+        'assets/pns_app/pnscopy.png',
+        width: 150, 
+         fit: BoxFit.contain,
           ),
         ),
       ),
-    );
-  }
+    ),
+  );
+}
 }

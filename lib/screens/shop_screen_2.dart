@@ -107,14 +107,12 @@ class ShopScreen extends StatelessWidget {
               subtitle: Text('₱${product.price.toStringAsFixed(2)}'),
               trailing: ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  //side: BorderSide(color: Colors.deepPurpleAccent),
                   backgroundColor: const Color.fromARGB(255, 35, 32, 32),
                   foregroundColor: Colors.white,
                 ),
                 onPressed: () {
                   cart.addToCart(product);
                  const snackBar = SnackBar(
-                  /// need to set following properties for best effect of awesome_snackbar_content
                   elevation: 0,
                   behavior: SnackBarBehavior.floating,
                   backgroundColor: Colors.transparent,

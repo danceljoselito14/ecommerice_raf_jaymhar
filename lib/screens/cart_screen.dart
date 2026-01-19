@@ -20,123 +20,161 @@ class CartScreen extends StatelessWidget {
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (_) => MessageScreen()),
+                MaterialPageRoute(builder: (_) => const MessageScreen()),
               );
             },
-            icon: Icon(Icons.message),
+            icon: const Icon(Icons.message),
           ),
         ],
         backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
       ),
-      body: items.isEmpty
-          ? Center(child: Text('Your cart is empty', style: TextStyle(color: Colors.white),))
-          : ListView.builder(
-              itemCount: items.length,
-              itemBuilder: (context, index) {
-                final item = items[index];
-                final product = item.product;
+      body: Stack(
+        children: [
 
-                return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 15),
-                  child: Column(
-                    children: [
-                      SizedBox(height: 10),
-                      Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: ListTile(
-                          leading: Image.asset(product.image, width: 85),
-                          title: Text(product.name),
-                          subtitle: Text(
-                            '₱${product.price.toStringAsFixed(2)} x ${item.quantity}',
-                          ),
-                          trailing: Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              IconButton(
-                                onPressed: () {
-                                  cart.decrementQuantity(product.id);
-                                },
-                                icon: Icon(
-                                  Icons.remove_circle,
-                                  size: 20,
-                                ),
-                              ),
-                              Container(
-                                height: 20,
-                                width: 25,
-                                decoration: BoxDecoration(
-                                  color: Colors.grey.shade300,
-                                  borderRadius: BorderRadius.circular(5),
-                                ),
-                                child: Center(child: Text('${item.quantity}')),
-                              ),
-                              IconButton(
-                                onPressed: () {
-                                  cart.incrementQuantity(product.id);
-                                },
-                                icon: Icon(Icons.add_circle, size: 20),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            ),
-
-      bottomNavigationBar: Container(
-        padding: const EdgeInsets.all(16),
-        // Ginawa nating White ang background para lumitaw ang RED button
-        color: Colors.white, 
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              'Total: ₱${cart.totalPrice.toStringAsFixed(2)}',
-              // Ginawa nating Black ang text para mabasa sa puting background
-              style: const TextStyle(color: Colors.black, fontSize: 18, fontWeight: FontWeight.bold),
-            ),
-            ElevatedButton(
-              style: ElevatedButton.styleFrom(
-                // ETO NA YUNG RED BUTTON NA GUSTO MO
-                backgroundColor: const Color.fromARGB(255, 232, 41, 28), 
-                foregroundColor: Colors.white, // Puting text para sa 'Checkout'
-                padding: const EdgeInsets.symmetric(horizontal: 25, vertical: 12),
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(10),
+          Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: const BoxDecoration(
+              image: DecorationImage(
+                image: AssetImage('assets/images/4background.jpg'),
+                fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  Colors.black87, 
+                  BlendMode.darken,
                 ),
               ),
-              onPressed: cart.cartItems.isEmpty
-                  ? null
-                  : () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => AlertDialog(
-                          backgroundColor: const Color.fromARGB(255, 232, 41, 28),
-                          title: const Text('Order Successful!', style: TextStyle(color: Colors.white)),
-                          content: const Text('Thank you, Ka-Basic!', style: TextStyle(color: Colors.white)),
-                          actions: [
-                            TextButton(
-                              onPressed: () {
-                                cart.clearCart();
-                                Navigator.pop(context);
-                              },
-                              child: const Text('OK', style: TextStyle(color: Colors.white)),
+            ),
+          ),
+          
+          items.isEmpty
+              ? const Center(
+                  child: Text('Your cart is empty', style: TextStyle(color: Colors.white70)),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.all(15),
+                  itemCount: items.length,
+                  itemBuilder: (context, index) {
+                    final item = items[index];
+                    final product = item.product;
+
+                    return Container(
+                      margin: const EdgeInsets.only(bottom: 12),
+                      decoration: BoxDecoration(
+
+                        color: Colors.white.withOpacity(0.08),
+                        borderRadius: BorderRadius.circular(15),
+                        border: Border.all(color: Colors.white.withOpacity(0.1)),
+                      ),
+                      child: ListTile(
+                        contentPadding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+                        leading: Container(
+                          padding: const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            color: Colors.white10,
+                            borderRadius: BorderRadius.circular(10),
+                          ),
+                          child: Image.asset(product.image, width: 60),
+                        ),
+                        title: Text(
+                          product.name,
+                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                        ),
+                        subtitle: Text(
+                          '₱${product.price.toStringAsFixed(2)} x ${item.quantity}',
+                          style: const TextStyle(color: Colors.white70),
+                        ),
+                        trailing: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            IconButton(
+                              onPressed: () => cart.decrementQuantity(product.id),
+                              icon: const Icon(Icons.remove_circle_outline, color: Colors.white70, size: 22),
+                            ),
+                            Text(
+                              '${item.quantity}',
+                              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                            ),
+                            IconButton(
+                              onPressed: () => cart.incrementQuantity(product.id),
+                              icon: const Icon(Icons.add_circle_outline, color: Colors.redAccent, size: 22),
                             ),
                           ],
                         ),
-                      );
-                    },
-              child: const Text('Checkout'),
-            ),
+                      ),
+                    );
+                  },
+                ),
+        ],
+      ),
+
+      bottomNavigationBar: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.black.withOpacity(0.8), 
+          border: const Border(top: BorderSide(color: Colors.white10, width: 0.5)),
+        ),
+        child: SafeArea(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('Total Amount', style: TextStyle(color: Colors.white54, fontSize: 12)),
+                  Text(
+                    '₱${cart.totalPrice.toStringAsFixed(2)}',
+                    style: const TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold),
+                  ),
+                ],
+              ),
+              ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  backgroundColor: const Color.fromARGB(255, 232, 41, 28),
+                  foregroundColor: Colors.white,
+                  padding: const EdgeInsets.symmetric(horizontal: 35, vertical: 15),
+                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                  elevation: 5,
+                ),
+                onPressed: cart.cartItems.isEmpty
+                    ? null
+                    : () {
+                        _showSuccessDialog(context, cart);
+                      },
+                child: const Text('Checkout', style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  void _showSuccessDialog(BuildContext context, CartProvider cart) {
+    showDialog(
+      context: context,
+      builder: (context) => AlertDialog(
+        backgroundColor: const Color.fromARGB(255, 35, 32, 32),
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        title: const Icon(Icons.check_circle, color: Colors.green, size: 60),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: const [
+            Text('Order Successful!', style: TextStyle(color: Colors.white, fontSize: 20, fontWeight: FontWeight.bold)),
+            SizedBox(height: 10),
+            Text('Thank you, Ka-Basic!', style: TextStyle(color: Colors.white70)),
           ],
         ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              cart.clearCart();
+              Navigator.pop(context);
+            },
+            child: const Text('OK', style: TextStyle(color: Color.fromARGB(255, 232, 41, 28), fontWeight: FontWeight.bold)),
+          ),
+        ],
       ),
     );
   }

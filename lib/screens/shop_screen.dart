@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:shopping_app/models/product.dart';
+import 'package:shopping_app/models/product.dart'; // Siguraduhing tama ang path na ito
 import 'package:shopping_app/providers/cart_provider.dart';
 import 'package:shopping_app/screens/cart_screen.dart';
 import 'package:shopping_app/screens/message_screen.dart';
@@ -9,7 +9,7 @@ import 'package:awesome_snackbar_content/awesome_snackbar_content.dart';
 class ShopScreen extends StatelessWidget {
   ShopScreen({super.key});
 
-  //MY PRODUCT LIST
+  // MY PRODUCT LIST
   final List<Product> products = [
     Product(id: '1', name: 'Basic Tot in White', price: 400, image: 'assets/images/tot1.png'),
     Product(id: '2', name: 'Basic Tot in Black', price: 400, image: 'assets/images/tot2.png'),
@@ -28,31 +28,21 @@ class ShopScreen extends StatelessWidget {
     final cart = Provider.of<CartProvider>(context);
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 35, 32, 32),
-      
-      //APP BAR
       appBar: AppBar(
         automaticallyImplyLeading: false,
         backgroundColor: const Color.fromARGB(255, 232, 41, 28),
         foregroundColor: Colors.white,
-        title: Padding(
-          padding: const EdgeInsets.only(bottom: 0),
-          child: SizedBox(
-            height: 40,
-
-            //TEXT FIELD FOR SEARCH
-            child: TextField(
-              decoration: InputDecoration(
-                hintText: 'Search...',
-                contentPadding: EdgeInsets.symmetric(
-                  vertical: 0,
-                  horizontal: 10,
-                ),
-                fillColor: Colors.white,
-                filled: true,
-                border: OutlineInputBorder(
-                  borderSide: BorderSide.none,
-                  borderRadius: BorderRadius.circular(10),
-                ),
+        title: SizedBox(
+          height: 40,
+          child: TextField(
+            decoration: InputDecoration(
+              hintText: 'Search...',
+              contentPadding: const EdgeInsets.symmetric(horizontal: 10),
+              fillColor: Colors.white,
+              filled: true,
+              border: OutlineInputBorder(
+                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(10),
               ),
             ),
           ),
@@ -62,105 +52,126 @@ class ShopScreen extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: () {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(builder: (_) => CartScreen()),
-                  );
+                  Navigator.push(context, MaterialPageRoute(builder: (_) => const CartScreen()));
                 },
-                icon: Icon(Icons.shopping_bag),
+                icon: const Icon(Icons.shopping_bag),
               ),
-
               if (cart.itemCount > 0)
                 Positioned(
+                  right: 8,
+                  top: 8,
                   child: CircleAvatar(
                     radius: 10,
                     backgroundColor: Colors.white,
                     child: Text(
                       '${cart.itemCount}',
-                      style: TextStyle(color: Colors.red, fontSize: 12),
+                      style: const TextStyle(color: Colors.red, fontSize: 12),
                     ),
                   ),
                 ),
             ],
           ),
-
           IconButton(
             onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (_) => MessageScreen()),
-              );
+              Navigator.push(context, MaterialPageRoute(builder: (_) => const MessageScreen()));
             },
-            icon: Icon(Icons.message),
+            icon: const Icon(Icons.message),
           ),
         ],
       ),
-
-      body: GridView.builder(
-        padding: EdgeInsets.all(12),
-        itemCount: products.length,
-        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-          crossAxisCount: 2,
-          childAspectRatio: .9,
-        ),
-        itemBuilder: (context, index) {
-          final product = products[index];
-          return Card(
-            color: Colors.white,
-            elevation: 0,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadiusGeometry.circular(12),
+      body: Stack(
+        children: [
+          Container(
+            width: double.infinity,
+            height: double.infinity,
+            decoration: BoxDecoration(
+              image: DecorationImage(
+                image: const AssetImage('assets/images/3background.jpg'), 
+                fit: BoxFit.cover,
+                colorFilter: ColorFilter.mode(
+                  Colors.black.withOpacity(0.8),
+                  BlendMode.darken,
+                ),
+              ),
             ),
-            child: Column(
-              children: [
-                Expanded(
-                  child: Image.asset(product.image, fit: BoxFit.contain),
-                ),
-                Text(
-                  product.name,
-                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
-                ),
-                Text('₱${product.price.toStringAsFixed(2)}'),
-                Padding(
-                  padding: EdgeInsets.only(bottom: 10),
-                  child: ElevatedButton(
-                  style: ElevatedButton.styleFrom(
-                  backgroundColor: const Color.fromARGB(255, 232, 41, 28), // Match your AppBar Red
-                  foregroundColor: Colors.white, // Text color
-                  elevation: 2,
-                  shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20), // Rounded corners
-                  ),
-                  ),
-                    onPressed: () {
-                      cart.addToCart(product);
-
-                      const snackBar = SnackBar(
-                  // awesome_snackbar
-                  elevation: 0,
-                  behavior: SnackBarBehavior.floating,
-                  backgroundColor: Colors.transparent,
-                  content: AwesomeSnackbarContent(
-                    title: 'Checked out!',
-                    message:
-                        "Your order is now in the cart",
-                    contentType: ContentType.success,
-                  ),
-                );
-
-                ScaffoldMessenger.of(context)
-                  ..hideCurrentSnackBar()
-                  ..showSnackBar(snackBar);
-
-                    },
-                    
-                    child: Text('Add to Cart', style: TextStyle(color: const Color.fromARGB(255, 255, 255, 255)), ),
-                  ),
-                ),
-              ],
+          ),
+          
+          GridView.builder(
+            padding: const EdgeInsets.all(12),
+            itemCount: products.length,
+            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 2,
+              childAspectRatio: 0.75,
+              mainAxisSpacing: 10,
+              crossAxisSpacing: 10,
             ),
-          );
-        },
+            itemBuilder: (context, index) {
+              final product = products[index];
+              return Container(
+                decoration: BoxDecoration(
+                  color: Colors.white.withOpacity(0.1),
+                  borderRadius: BorderRadius.circular(15),
+                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                ),
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.all(10.0),
+                        child: Image.asset(product.image, fit: BoxFit.contain),
+                      ),
+                    ),
+                    Text(
+                      product.name,
+                      textAlign: TextAlign.center,
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: 14,
+                      ),
+                    ),
+                    Text(
+                      '₱${product.price.toStringAsFixed(2)}',
+                      style: const TextStyle(color: Colors.white70),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color.fromARGB(255, 232, 41, 28),
+                            foregroundColor: Colors.white,
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(10),
+                            ),
+                          ),
+                          onPressed: () {
+                            cart.addToCart(product);
+                            final snackBar = SnackBar(
+                              elevation: 0,
+                              behavior: SnackBarBehavior.floating,
+                              backgroundColor: Colors.transparent,
+                              content: AwesomeSnackbarContent(
+                                title: 'Success!',
+                                message: "${product.name} added to cart",
+                                contentType: ContentType.success,
+                              ),
+                            );
+                            ScaffoldMessenger.of(context)
+                              ..hideCurrentSnackBar()
+                              ..showSnackBar(snackBar);
+                          },
+                          child: const Text('Add to Cart', style: TextStyle(fontSize: 11)),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
